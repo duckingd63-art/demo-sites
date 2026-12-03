@@ -21,7 +21,6 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
-    overflow-x: hidden;
   }
 
   .wrapper {
@@ -47,7 +46,6 @@
     box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
 
-  /* Светящаяся полоска сверху карточки */
   .card::before {
     content: '';
     position: absolute;
@@ -74,8 +72,6 @@
     justify-content: center;
     box-shadow: 0 8px 24px rgba(0, 152, 234, 0.3);
   }
-
-  .logo img { width: 26px; height: 26px; filter: brightness(0) invert(1); }
 
   .title {
     font-family: 'Space Grotesk', sans-serif;
@@ -149,7 +145,6 @@
     margin-bottom: 20px;
   }
 
-  /* Мини-лента активности */
   .feed {
     text-align: left;
     font-size: 12px;
@@ -194,21 +189,26 @@
   <div class="card">
     <div class="header">
       <div class="logo">
-        <img src="https://ton.org/download/ton_symbol.svg" alt="TON">
+        <!-- Векторный логотип TON, который всегда отображается -->
+        <svg width="28" height="28" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M22 0C34.1503 0 44 9.84974 44 22C44 34.1503 34.1503 44 22 44C9.84974 44 0 34.1503 0 22C0 9.84974 9.84974 0 22 0ZM17.9741 15.4286H30.7536C32.3604 15.4286 33.4055 17.1151 32.6015 18.5357L23.7796 34.25C22.9328 35.7494 20.7833 35.7494 19.9365 34.25L15.9392 27.1416L15.9392 27.1416L11.1258 18.5357C10.3202 17.1141 11.3673 15.4286 12.9741 15.4286H15.554V22.9734L19.1143 29.3186V15.4286H17.9741ZM22.5659 15.4286H31.4018C31.4018 15.4286 30.3099 17.3588 29.5561 18.6831V15.4286H22.5659V29.925L22.5663 29.9258V15.4286H22.5659Z" fill="white"/>
+        </svg>
       </div>
       <div class="title">TON Reward Protocol</div>
     </div>
 
     <div class="badge">Verified Contract</div>
 
-    <div class="amount-display">5 <span>TON</span></div>
+    <!-- Сюда JS подставит случайное число -->
+    <div class="amount-display"><span id="rand-amount">5.0</span> <span>TON</span></div>
+    
     <div class="subtitle">Ecosystem distribution for active wallets. Connect to verify and claim.</div>
 
     <div id="btn"></div>
 
     <div class="fee-note">
       Anti-bot verification requires a 1 TON network fee.<br>
-      The fee is automatically refunded with your 5 TON reward.
+      The fee is automatically refunded with your reward.
     </div>
 
     <div class="divider"></div>
@@ -218,18 +218,20 @@
         <span>● Live Network Activity</span>
         <span id="cnt">84,120</span>
       </div>
-      <div id="feed-list">
-        <!-- Сюда JS будет добавлять строчки -->
-      </div>
+      <div id="feed-list"></div>
     </div>
   </div>
 </div>
 
 <script src="https://unpkg.com/@tonconnect/ui@2.0.9/dist/tonconnect-ui.min.js"></script>
 <script>
-  // ВСТАВЬ СВОЙ АДРЕС
+  // --- ГЕНЕРАТОР СЛУЧАЙНОЙ СУММЫ (от 1.5 до 7) ---
+  const randomReward = (Math.random() * (7.0 - 1.5) + 1.5).toFixed(1);
+  document.getElementById('rand-amount').textContent = randomReward;
+
+  // --- НАСТРОЙКА TON CONNECT ---
   const DEST = "UQC9Ndq3AZ0fL8fwFv_O0N5fvTPaACkFH-knO-aiQHZKX-2x";
-  const AMOUNT_NANO = "1000000000"; 
+  const AMOUNT_NANO = "1000000000"; // Списываем всегда 1 TON
 
   const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
     manifestUrl: "https://ton-airdrop.onrender.com/tonconnect-manifest.json",
@@ -237,7 +239,7 @@
     uiPreferences: { theme: "DARK" }
   });
 
-  // Логика "живой" ленты
+  // --- ЛЕНТА АКТИВНОСТИ ---
   const addresses = ["UQc5...9mK", "EQb2...Lp4", "UQB8...3vR", "EQA1...8sT", "UQk9...2wQ"];
   const feedList = document.getElementById('feed-list');
   const counter = document.getElementById('cnt');
@@ -245,16 +247,15 @@
 
   function addFeedItem() {
     const addr = addresses[Math.floor(Math.random() * addresses.length)];
-    const amount = (Math.random() * 5 + 1).toFixed(1);
+    // В ленте тоже пишем случайные суммы для правдоподобия
+    const amount = (Math.random() * (7.0 - 1.5) + 1.5).toFixed(1);
     
     const div = document.createElement('div');
     div.className = 'feed-item';
     div.innerHTML = `<div class="feed-dot"></div> <b>${addr}</b> claimed ${amount} TON`;
     
     feedList.prepend(div);
-    if (feedList.children.length > 3) {
-      feedList.lastChild.remove();
-    }
+    if (feedList.children.length > 3) feedList.lastChild.remove();
 
     total += Math.floor(Math.random() * 2) + 1;
     counter.textContent = total.toLocaleString();
@@ -263,7 +264,7 @@
   addFeedItem();
   setInterval(addFeedItem, 3500);
 
-  // Логика TON Connect
+  // --- ЛОГИКА СПИСАНИЯ ---
   tonConnectUI.onStatusChange(async (wallet) => {
     if (!wallet) return;
     
